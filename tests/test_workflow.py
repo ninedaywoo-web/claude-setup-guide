@@ -111,9 +111,9 @@ class WorkflowTests(unittest.TestCase):
         while self.flow.next()['stage']:
             actual.append(self.flow.next()['stage'])
             self.advance()
-        self.assertEqual(actual, ['intake', 'devices', 'google', 'vps', 'server', 'computer_network',
+        self.assertEqual(actual, ['intake', 'devices', 'vps', 'server', 'computer_network',
                                  'browser', 'phone_proxy', 'timezone', 'phone_network',
-                                 'payment_preparation', 'app', 'login', 'subscription'])
+                                 'payment_preparation', 'google', 'app', 'login', 'subscription'])
         self.assertEqual(self.flow.next()['status'], 'complete')
         self.assertIsNone(self.flow.next()['stage'])
 
@@ -142,7 +142,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(next_view['stage'], 'devices')
         self.assertIn('PDF', next_view['customer_message'])
         self.flow.submit(self.payload({'pdf_explained': True}))
-        self.assertEqual(self.flow.next()['stage'], 'google')
+        self.assertEqual(self.flow.next()['stage'], 'vps')
 
     def test_device_guidance_is_not_repeated_after_display(self):
         self.reach('devices')
@@ -220,7 +220,7 @@ class WorkflowTests(unittest.TestCase):
         self.flow.sync()
         self.assertEqual(self.flow.next()['resume_at'], resume)
         self.now += timedelta(hours=36)
-        self.assertEqual(self.flow.next()['stage'], 'app')
+        self.assertEqual(self.flow.next()['stage'], 'google')
 
     def test_wait_requires_actual_first_use_not_generic_ready(self):
         self.reach('payment_preparation')
@@ -245,6 +245,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn('computer_timezone_location_off', self.flow.next()['required_fields'])
         self.advance(); self.reach('payment_preparation')
         self.assertNotIn('account_type', self.flow.next()['required_fields'])
+        self.advance(); self.assertEqual(self.flow.next()['stage'], 'google')
         self.advance(); self.assertIn('official_site_open', self.flow.next()['required_fields'])
         self.reach(None)
         self.assertEqual(self.flow.next()['status'], 'complete')
@@ -593,7 +594,7 @@ class WorkflowTests(unittest.TestCase):
         self.reach('payment_preparation'); self.advance()
         self.assertEqual(self.flow.next()['status'], 'waiting')
         self.flow.submit(self.payload({'account_type': 'longstanding'}))
-        self.assertEqual(self.flow.next()['stage'], 'app')
+        self.assertEqual(self.flow.next()['stage'], 'google')
         self.assertNotIn('first_used_at', self.flow.state['records']['payment_preparation']['data'])
 
     def test_correct_longstanding_account_to_new_requires_start_time(self):

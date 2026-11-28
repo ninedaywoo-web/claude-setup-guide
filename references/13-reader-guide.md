@@ -8,12 +8,12 @@
 
 等客户回答后再推进下一步；已有明确答案直接复用：
 - **没有**：记录后进入设备确认与搭配说明。
-- **有**：读取[旧登录残留清理](04-recovery.md#有封禁经历时先处理旧登录残留)，确认涉及设备与使用方式后，电脑提供内置 [Mac 端清理 Skill](15-mac-cleanup.md) 或 [Windows 端清理 Skill](16-windows-cleanup.md)，iPhone 建议删除并重装官方 Claude App。执行清理或记录客户暂缓选择后，提交 `cleanup` 的 `outcome` 与 `handled_scope` 接回设备搭配 → Google 账号 → VPS。
+- **有**：读取[旧登录残留清理](04-recovery.md#有封禁经历时先处理旧登录残留)，确认涉及设备与使用方式后，电脑提供内置 [Mac 端清理 Skill](15-mac-cleanup.md) 或 [Windows 端清理 Skill](16-windows-cleanup.md)，iPhone 建议删除并重装官方 Claude App。执行清理或记录客户暂缓选择后，提交 `cleanup` 的 `outcome` 与 `handled_scope` 接回设备搭配 → VPS。
 - **不确定**：简短核对是否出现过 Claude 账号停用／封禁提示；仍不确定时记录 `banned_login=unknown` 继续流程，登录前补核对。
 
 ## 确认设备后，当场说明搭配与需要亲自操作的部分
 
-在 `devices` 阶段确认电脑与手机类型后，在客户对话完整展示控制层返回的设备搭配说明并提交 `setup_explained=true`，随后展示阅读版说明并提交 `pdf_explained=true`，接着进入 Google 账号准备与 VPS。
+在 `devices` 阶段确认电脑与手机类型后，在客户对话完整展示控制层返回的设备搭配说明并提交 `setup_explained=true`，随后展示阅读版说明并提交 `pdf_explained=true`，接着进入 VPS 准备。
 
 - **Mac＋iPhone（最适配）**：电脑配置由 Codex 协助，镜像与工具可用时手机也可协助配置；账号验证、系统授权和付款由您本人完成。
 - **Windows＋iPhone（可行）**：电脑由 Codex 协助，iPhone 按图解手动操作并配合截图核对，每轮给 1～3 个相连动作。

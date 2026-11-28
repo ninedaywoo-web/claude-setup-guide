@@ -17,7 +17,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
     # Reuse the isolated state machine fixture, not live devices/accounts.
     def test_browser_cleanup_then_computer_first_still_prepares_phone_and_google(self):
         self.flow.submit(self.payload({'banned_login': 'yes'}))
-        self.assertIn('Google 账号准备 → VPS', self.flow.next()['next_action'])
+        self.assertIn('设备搭配与阅读版说明 → VPS', self.flow.next()['next_action'])
         self.flow.submit(self.payload({'outcome': 'cleaned', 'cleanup_mode': 'browser_only',
             'handled_scope': 'Customer confirmed Claude site data cleared in Chrome and Firefox'}))
         self.assertEqual(self.flow.next()['stage'], 'devices')
@@ -35,15 +35,16 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow.submit(self.payload({'setup_explained': True, 'pdf_explained': True}))
         self.assertIn('iPhone、iPad 还是安卓手机', self.flow.next()['customer_message'])
         self.flow.submit(self.payload({'phone': 'iphone'}))
-        self.assertEqual(self.flow.next()['stage'], 'google')
+        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.reach('google')
         self.assertIn('您有一个现在能正常登录的 Google／Gmail 账号吗？', self.flow.next()['customer_message'])
-        self.flow.submit(self.payload({'google_account_status': 'unavailable'}))
+        self.flow.submit(self.payload({'google_account_status': 'unavailable', 'purchase_channel': 'gmailbuy'}))
         self.assertEqual(self.flow.next()['stage'], 'google')
         self.flow.submit(self.payload({'google_account_status': 'available'}))
         if self.flow.next()['stage'] == 'google':
             self.assertIn('materials_explained', self.flow.next()['missing'])
             self.flow.submit(self.payload({'materials_explained': True, 'materials_images_shown': GOOGLE_IMAGES.copy()}))
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
 
     def test_cleanup_outcomes_keep_phone_network_login_and_subscription_in_delivery(self):
         for computer, phone, outcome in (('mac', 'iphone', 'cleaned'),
@@ -73,7 +74,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                             case.flow.submit(case.payload(partial))
                             self.assertEqual(case.flow.next()['stage'], stage)
                         case.advance()
-                    for stage in ('payment_preparation', 'app', 'login', 'subscription'):
+                    for stage in ('payment_preparation', 'google', 'app', 'login', 'subscription'):
                         self.assertEqual(case.flow.next()['stage'], stage)
                         case.advance()
                     self.assertIsNone(case.flow.next().get('stage'))
@@ -93,7 +94,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
 
     def test_purchased_materials_survive_submit_restart_and_duplicate(self):
         self.reach('google')
-        self.flow.submit(self.payload({'google_account_status': 'unavailable'}))
+        self.flow.submit(self.payload({'google_account_status': 'unavailable', 'purchase_channel': 'gmailbuy'}))
         bought = self.payload({'google_account_status': 'available'})
         view = self.flow.submit(bought)
         self.assertEqual(view['stage'], 'google')
@@ -105,8 +106,8 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow = Workflow(self.root, lambda: self.now)
         self.assertEqual(self.flow.submit(bought)['customer_message'], view['customer_message'])
         shown = self.payload({'materials_explained': True, 'materials_images_shown': GOOGLE_IMAGES.copy()})
-        self.assertEqual(self.flow.submit(shown)['stage'], 'vps')
-        self.assertEqual(self.flow.submit(shown)['stage'], 'vps')
+        self.assertEqual(self.flow.submit(shown)['stage'], 'app')
+        self.assertEqual(self.flow.submit(shown)['stage'], 'app')
 
     def test_google_account_origin_and_materials_on_android(self):
         self.phone = 'android'
@@ -117,26 +118,37 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.assertEqual(view['stage'], 'google')
         self.assertIn('https://2fa.run/', view['customer_message'])
         self.flow.submit(self.payload({'materials_explained': True, 'materials_images_shown': GOOGLE_IMAGES.copy()}))
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
         self.flow.invalidate('google', 'Recovered own account for Android')
         view = self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'self_used'}))
-        self.assertEqual(view['stage'], 'vps')
+        self.assertEqual(view['stage'], 'app')
 
-    def test_direct_purchased_account_receives_materials_before_vps(self):
+    def test_direct_purchased_account_receives_materials_before_app(self):
         self.reach('google')
         view = self.flow.submit(self.payload({'account_origin': 'purchased', 'google_account_status': 'available'}))
         self.assertEqual(view['stage'], 'google')
         self.assertIn('https://2fa.run/', view['customer_message'])
         self.assertIn('customer_images', view)
         self.flow.submit(self.payload({'materials_explained': True, 'materials_images_shown': GOOGLE_IMAGES.copy()}))
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
 
     def test_recovered_personal_account_skips_purchase_materials(self):
         self.reach('google')
         self.flow.submit(self.payload({'google_account_status': 'unavailable', 'purchase_channel': 'chuhai91'}))
         view = self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'self_used'}))
-        self.assertEqual(view['stage'], 'vps')
+        self.assertEqual(view['stage'], 'app')
         self.assertNotIn('purchase_channel', self.flow.state['records']['google']['data'])
+
+    def test_google_self_registration_via_gmail_app_skips_purchase_materials(self):
+        self.reach('google')
+        view = self.flow.submit(self.payload({'google_account_status': 'unavailable'}))
+        self.assertEqual(view['stage'], 'google')
+        for phrase in ('Gmail', 'App Store', '全局代理', '创建账号', '相对省时间', '风控情况可能比较多', '自己免费注册，还是直接买现成号'):
+            self.assertIn(phrase, view['customer_message'])
+        next_view = self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'newly_registered'}))
+        self.assertEqual(next_view['stage'], 'app')
+        self.assertNotIn('purchase_channel', self.flow.state['records']['google']['data'])
+        self.assertNotIn('materials_explained', self.flow.state['records']['google']['data'])
 
     def test_seller_choice_survives_resume_and_can_change(self):
         self.reach('google')
@@ -176,8 +188,6 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                                     case.flow.run('cleanup_audit', runner=lambda *a, **k: SimpleNamespace(returncode=0))
                                 case.flow.submit(case.payload({'outcome': outcome, 'handled_scope': 'Isolated actual scope'}))
                             self.assertEqual(case.flow.next()['stage'], 'devices')
-                            case.reach('google')
-                            self.assertIn('您有一个现在能正常登录的 Google／Gmail 账号吗？', case.flow.next()['customer_message'])
                             case.reach('browser')
                             case.advance()
                             for expected in ('phone_proxy', 'timezone', 'phone_network'):
@@ -187,6 +197,9 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                                 with self.assertRaises(WorkflowError): case.flow.submit(invalid)
                                 case.advance()
                             self.assertEqual(case.flow.next()['stage'], 'payment_preparation')
+                            case.advance()
+                            self.assertEqual(case.flow.next()['stage'], 'google')
+                            self.assertIn('您有一个现在能正常登录的 Google／Gmail 账号吗？', case.flow.next()['customer_message'])
                         finally: case.doCleanups()
 
     def test_browser_explanation_survives_partial_resume_and_stops_repeating(self):
@@ -309,13 +322,13 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                 try:
                     case.computer, case.phone = computer, phone
                     expected = [
-                        ('google', ('Google 账号用于登录', '同一个 Google 账号')),
                         ('vps', ('远程服务器', '网站完成购买')),
                         ('computer_network', ('TUN', '旧 VPN', '单独测通')),
                         ('browser', ('独立登录环境', '登录链接', '授权链接', '桌面版', '三个网站')),
                         ('phone_proxy', ('手机', '订阅', '桌面端')),
                         ('phone_network', ('三个网站', '目标线路')),
                         ('payment_preparation', ('Google Pay',) if phone == 'android' else ('礼品卡就是', '账户余额', '等待安排')),
+                        ('google', ('Google 账号用于登录', '同一个 Google 账号')),
                     ]
                     for stage, phrases in expected:
                         case.reach(stage)
@@ -363,34 +376,33 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.assertEqual(self.flow.next()['status'], 'needs_support')
         self.assertNotIn('礼品卡就是', self.flow.next()['customer_message'])
 
-    def test_google_preparation_shows_reuse_purchase_and_login_timing(self):
+    def test_google_preparation_shows_reuse_self_register_and_purchase_options(self):
         self.reach('google')
         view = self.flow.next()
         self.assertIn('您有一个现在能正常登录的 Google／Gmail 账号吗？', view['customer_message'])
         self.assertNotIn('被 Claude 封禁', view['customer_message'])
         self.assertIn('只谈到 Claude 账号', view['next_action'])
-        self.assertIn('手机网络配置完成后，再使用 Google 账号登录 Claude', view['next_action'])
+        self.assertIn('下一步直接下载官方 Claude App 并用它登录', view['next_action'])
         for url in ('https://chuhai91.cc', 'https://gmailbuy.com/'):
             self.assertNotIn(url, view['customer_message'])
         view = self.flow.submit(self.payload({'google_account_status': 'unavailable'}))
         for url in ('https://chuhai91.cc/', 'https://gmailbuy.com/', 'https://gmailbuy.com/home/goods.html?id=18&sid=18'):
             self.assertIn(url, self.flow.next()['customer_message'])
-        self.assertIn('手机网络配置完成后', view['customer_message'])
+        self.assertIn('Gmail', view['customer_message'])
         self.assertIn('直接展示', view['display_instruction'])
         self.assertIn('id=18&sid=18', view['next_action'])
 
-    def test_google_missing_account_keeps_purchase_route_on_resume(self):
+    def test_google_missing_account_keeps_options_and_purchase_route_on_resume(self):
         self.reach('google')
         self.flow.submit(self.payload({'google_account_status': 'unavailable'}))
         view = Workflow(self.root).next()
         self.assertEqual(view['stage'], 'google')
-        self.assertIn('购买', view['customer_message'])
-        self.assertIn('**默认推荐购买 GmailBuy 的全新美国谷歌账号**', view['customer_message'])
+        self.assertIn('方案一（推荐）：在手机上用美区 Gmail App 自己免费注册', view['customer_message'])
+        self.assertIn('方案二（相对省时）：直接购买现成 Google 账号', view['customer_message'])
+        self.assertIn('外购谷歌账号的风控情况可能比较多', view['customer_message'])
         self.assertIn('首选 [GmailBuy]', view['customer_message'])
         self.assertIn('【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)', view['customer_message'])
         self.assertIn('https://gmailbuy.com/home/goods.html?id=18&sid=18', view['customer_message'])
-        self.assertIn('库存有时候会变动', view['customer_message'])
-        self.assertIn('风控情况也会不确定', view['customer_message'])
         self.assertIn('[出海91](https://chuhai91.cc/)', view['customer_message'])
         self.assertIn('[2FA 取码工具：https://2fa.run/](https://2fa.run/)', view['account_materials_message'])
         self.assertIn('客户说买好并收到资料时', view['next_action'])
@@ -399,7 +411,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
             self.assertIn(image, view['customer_message'])
         self.assertIn('直接沿用项目推荐与既定顺序推进', view['communication_instruction'])
         self.assertNotIn('您有一个现在能正常登录的 Google／Gmail 账号吗？', view['customer_message'])
-        bought_view = self.flow.submit(self.payload({'google_account_status': 'available'}))
+        bought_view = self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'purchased'}))
         if bought_view['stage'] == 'google':
             self.assertIn('materials_explained', bought_view['missing'])
             self.assertIn('第一次登录往往最顺畅', bought_view['customer_message'])
@@ -407,7 +419,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
             self.assertIn('https://2fa.run/', bought_view['customer_message'])
             self.assertIn('手机本机身份验证器', bought_view['customer_message'])
             self.flow.submit(self.payload({'materials_explained': True, 'materials_images_shown': GOOGLE_IMAGES.copy()}))
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
 
     def test_google_purchase_requires_a_google_specific_customer_observation(self):
         self.reach('google')
@@ -430,7 +442,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         records['google'] = {'data': {'account_available': True, 'account_origin': 'self_used'}, 'observations': []}
         self.flow.save()
         self.flow = Workflow(self.root, lambda: self.now)
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
         self.flow.state['records']['google']['data'] = {'account_available': False, 'purchase_channel': 'gmailbuy'}
         self.flow.save()
         self.flow = Workflow(self.root, lambda: self.now)
@@ -439,12 +451,12 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.assertEqual(view['observed']['purchase_channel'], 'gmailbuy')
         self.assertIn('沿用您选择的', view['customer_message'])
         view = self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'self_used'}))
-        self.assertEqual(view['stage'], 'vps')
+        self.assertEqual(view['stage'], 'app')
 
     def test_existing_google_account_advances_without_purchase_requirement(self):
         self.reach('google')
         self.flow.submit(self.payload({'google_account_status': 'available', 'account_origin': 'self_used'}))
-        self.assertEqual(self.flow.next()['stage'], 'vps')
+        self.assertEqual(self.flow.next()['stage'], 'app')
         self.reach('login')
         self.assertTrue(self.flow.next()['next_action'].startswith('使用 Google 账号登录 Claude'))
         self.assertIn('[2FA 取码工具：https://2fa.run/](https://2fa.run/)', self.flow.next()['customer_message'])
@@ -454,8 +466,8 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow.submit(self.payload({'computer':'mac','phone':'iphone','setup_explained':True}))
         self.assertIn('给您看的 PDF',self.flow.next()['customer_message'])
         self.flow.submit(self.payload({'pdf_explained':True,'pdf_save_choice':'unanswered'}))
-        self.assertEqual(self.flow.next()['stage'],'google')
-        self.assertEqual(Workflow(self.root).next()['stage'],'google')
+        self.assertEqual(self.flow.next()['stage'],'vps')
+        self.assertEqual(Workflow(self.root).next()['stage'],'vps')
 
     def test_android_first_response_before_vps_contains_payment_and_limits(self):
         self.reach('devices')
@@ -560,7 +572,8 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow.submit(self.payload({'account_origin': 'newly_registered', 'account_type': 'longstanding'}))
         view = self.flow.next()
         self.assertEqual(view['observed']['account_type'], 'new')
-        self.assertIn('先不买礼品卡和付费 App', view['customer_message'])
+        self.assertIn('不购买付费 App', view['customer_message'])
+        self.assertIn('正常下载几个免费软件', view['customer_message'])
         self.assertIn('first_used_at', view['missing'])
 
     def test_new_account_payment_recheck_and_subscription_reminder(self):
@@ -609,7 +622,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.assertEqual(self.flow.next()['status'],'active')
         self.assertEqual(self.flow.next()['missing'],['payment_ready'])
         self.flow.submit(self.payload({'payment_ready':True}))
-        self.assertEqual(self.flow.next()['stage'],'app')
+        self.assertEqual(self.flow.next()['stage'],'google')
 
     def test_early_shadowrocket_purchase_wait_and_formal_reuse(self):
         self.reach('phone_proxy')
@@ -623,7 +636,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow.submit(self.payload(phone_data));self.reach('payment_preparation')
         data=self.data('payment_preparation');data.pop('account_type');data.pop('account_origin');data['apple_account_ref']='early-a'
         self.flow.submit(self.payload(data))
-        self.assertEqual(self.flow.next()['stage'],'app')
+        self.assertEqual(self.flow.next()['stage'],'google')
         self.assertEqual(self.flow.state['records']['payment_preparation']['data']['first_used_at'],(self.now-timedelta(hours=49)).isoformat())
 
     def test_existing_shadowrocket_requires_no_early_apple_purchase(self):
@@ -744,7 +757,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
         self.flow.sync()
         self.assertEqual(self.flow.next()['stage'],'computer_network')
         self.assertIn('server',self.flow.state['records'])
-        self.assertEqual(self.flow.next()['progress'][4]['status'],'complete')
+        self.assertEqual(next(p for p in self.flow.next()['progress'] if p['stage']=='server')['status'],'complete')
 
     def test_client_handoff_keeps_server_and_payment_history(self):
         self.reach(None);payment=deepcopy(self.flow.state['records']['subscription'])

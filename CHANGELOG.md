@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.0.71 · 2026-11-28
+
+- **Google 账号准备后移至 Apple ID 之后**：调整统一控制层阶段顺序，将 `google` 阶段从 `devices` 之后移至 `payment_preparation`（美区 Apple ID 与支付准备）之后、`app`（下载官方 Claude App）之前，避免在未配好纯净网络的早期阶段被迫购号或误提前首登。
+- **新增手机美区 Gmail App 自注册分支与方案对比**：客户确认缺号（`google_account_status=unavailable`）时，同条回复向客户明确说明“买现成谷歌账号相对省时，但外购谷歌账号风控可能比较多”，并列提供①**推荐在配好纯净手机网络的设备上用美区 App Store 下载 Gmail 官方 App 点击新建注册**（明确 4 步操作引导，新增 `account_origin=newly_registered` 直接推进至 `app` 与 `google_register` 教学卡片）及②**直接购买现成号**（保留 GmailBuy `id=18&sid=18` 首选、出海91 备选与 2FA 取码图解）让客户选择。
+- **明确美区 Apple ID 养号口径**：更新 `APPLE_GUIDANCE` 与 `references/03-apple.md`，明确新美区 Apple ID 约两天养号期间暂不充值、不买礼品卡与付费 App，但正常下载免费软件（如 Gmail 等）完全可行。
+
 ## 1.0.70 · 2026-11-27
 
 - 全流程断线测试大幅瘦身：仅在电脑网络配置（`computer_network`）阶段执行 1 次断线测试，取消 AdsPower 浏览器（`browser`）与手机端（`phone_network`）的强制断线测试（`disconnect_checked` 降级为可选以兼容旧本机状态）。

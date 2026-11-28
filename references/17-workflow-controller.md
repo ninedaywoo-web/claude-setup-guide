@@ -24,7 +24,6 @@ python3 scripts/workflow.py next
 | `intake` | 询问电脑或手机是否登录过被 Claude 封禁的账号；已有答案直接复用。 |
 | `cleanup` | 有封禁经历时进入，按设备执行适用清理并记录 `outcome` 与 `handled_scope`（桌面端清理须关联 `cleanup_audit`／`cleanup_apply` 回执；仅浏览器或手机可提交 `cleanup_mode=browser_only`／`phone_only`）。 |
 | `devices` | 确认电脑与手机类型，展示设备搭配说明（`setup_explained=true`）与 PDF 阅读版说明（`pdf_explained=true`，另存选择可记 `yes`/`no`/`unanswered`）；安卓另记录路线说明与支付条件。 |
-| `google` | 原样问是否有可用 Google／Gmail 账号；自有账号 `account_origin=self_used` 复用；缺号提交 `google_account_status=unavailable`，同条展示首选 GmailBuy 新号（`id=18&sid=18`）与备选出海91及选购图；收到资料后提交 `account_origin=purchased` 与 `available`，展示首登时机、2FA 科普、`https://2fa.run/` 与三张原图后提交 `materials_explained=true` 与 `materials_images_shown`。 |
 | `vps` | 解释 VPS 是租来的远程服务器，系统默认 Debian 12、洛杉矶机房。当前按 `workflow.py policy` 的推荐直接推进搬瓦工及五张原图；恢复常规核对时按 `references/18-vps-stock.md` 采集并核对。开通且 SSH 就绪后提交 `access_ready=true`。 |
 | `server` | 运行 `server_preflight`、`server_deploy`（或已有本脚本节点用 `server_export`），读回服务状态、Xray 版本与导出节点。 |
 | `computer_network` | 保留旧 VPN 测通新节点（`probe_proxy`）后切换为系统代理关闭 + TUN + 全局并复验（`probe_system`）、确认 Codex 新回复，并在本阶段完成全流程唯一的 1 次断线测试。 |
@@ -32,7 +31,8 @@ python3 scripts/workflow.py next
 | `phone_proxy` | 主动讲清“手机只用于首次登录和 Apple 礼品卡内购、日常回电脑用、下一步立刻统一三端时区”；iPhone／iPad 统一使用 **Shadowrocket（小火箭）**，导入同一节点、全局路由选「代理」并开启 VPN（安卓用官网分支）。 |
 | `timezone` | 询问一次“跟随节点（推荐）／台北”，展示对应设备路径完成设置：Mac 关闭自动时区与系统服务“设定时区”（定位总开关保原状，禁止网页位置权限）；Windows 与手机关闭自动时区和定位总开关；核对电脑、手机与 AdsPower 时区一致。 |
 | `phone_network` | 在手机独立验收实际出口、三站评分（NetCoffee／Ping0／Scamalytics）、DNS／IPv6、排除路由与所用 Wi-Fi／蜂窝网络（不做断线测试）。 |
-| `payment_preparation` | Apple 路线核对美区 Apple ID 来源（`self_used`／`newly_registered`／`purchased`，后两者归为新号并展示约两天等待提醒与首次登录起点）；充值礼品卡首推支付宝（`guide --topic gift_alipay` 备忘录直达链接）。安卓记录官网支付条件与风险确认。 |
+| `payment_preparation` | Apple 路线核对美区 Apple ID 来源（`self_used`／`newly_registered`／`purchased`，后两者归为新号并展示约两天养号提醒与首次登录起点，养号期间暂不付款、可正常下载免费软件）；充值礼品卡首推支付宝（`guide --topic gift_alipay` 备忘录直达链接）。安卓记录官网支付条件与风险确认。 |
+| `google` | 原样问是否有可用 Google／Gmail 账号；自有账号 `account_origin=self_used` 复用；缺号提交 `google_account_status=unavailable`，同条并列给出①推荐手机下载美区 Gmail 官方 App 免费新建注册（4 步引导，注册完提交 `account_origin=newly_registered` 与 `available` 直接进入 `app`）与②省时买号方案（明确告知外购号风控可能较多，提供首选 GmailBuy `id=18&sid=18`、备选出海91 及选购图）；买号收到资料后提交 `account_origin=purchased` 与 `available`，展示首登时机、2FA 科普、`https://2fa.run/` 与三张原图后提交 `materials_explained=true` 与 `materials_images_shown` 进入 `app`。 |
 | `app` | 保持手机节点开启，下载 Anthropic 官方 Claude App 并核对请求路径（安卓打开官网）。 |
 | `login` | 在手机官方 Claude App 用 Google 账号登录成功（需两步验证时再次给出 `https://2fa.run/` 与原取码回填图），记录本机账号代号。 |
 | `subscription` | 确认手机 Pro 订单与当前账号权益后，展示收尾使用说明与经验，提交 `handoff_explained=true` 完成交付。 |
@@ -76,6 +76,7 @@ JSON
 
 | 客户常见求助 | 对应 `guide` 主题 |
 | --- | --- |
+| 手机下载美区 Gmail App 自注册 | `google_register`（手机端 4 步注册引导与买号兜底） |
 | 刚买好谷歌号、一串资料看不懂 | `google_materials`（字段、取码、回填三张原图） |
 | 2FA 密钥／动态验证码怎么取 | `google_2fa`（附 `https://2fa.run/`；短信／备用码用 `google_other_verification`） |
 | 出海91 注册、分类、挑号 / GmailBuy | `chuhai_register` / `chuhai_category` / `chuhai_product` / `gmailbuy` |

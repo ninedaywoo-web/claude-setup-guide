@@ -44,7 +44,7 @@ class TeachingTests(unittest.TestCase):
         view = c.flow.submit(c.payload({'materials_images_shown': GOOGLE_IMAGES[:1]}))
         self.assertEqual(view['stage'], 'google')
         view = c.flow.submit(c.payload({'materials_images_shown': GOOGLE_IMAGES.copy()}))
-        self.assertEqual(view['stage'], 'vps')
+        self.assertEqual(view['stage'], 'app')
 
     def test_buy_and_explained_in_same_submission_still_needs_image_receipt(self):
         c=self.case;c.reach('google')
@@ -60,9 +60,9 @@ class TeachingTests(unittest.TestCase):
         self.assertIn('还是刚购买',view['customer_message'])
         self.assertNotIn('customer_images', view)
         view=c.flow.submit(c.payload({'account_origin':'self_used'}))
-        self.assertEqual(view['stage'],'vps')
+        self.assertEqual(view['stage'],'app')
 
-    def test_future_login_question_preserves_google_then_advances_to_vps(self):
+    def test_future_login_question_preserves_google_then_advances_to_app(self):
         from workflow_view import compact
         c = self.case
         c.reach('google')
@@ -78,15 +78,15 @@ class TeachingTests(unittest.TestCase):
         self.assertEqual(short['question_instruction'], current['question_instruction'])
         self.assertIn('回应后明确接回控制层当前阶段', short['task_scope_instruction'])
         ready = compact(c.flow.submit(c.payload({'google_account_status': 'available', 'account_origin': 'self_used'})))
-        self.assertEqual(ready['stage'], 'vps')
-        self.assertIn('access_ready', ready['missing'])
+        self.assertEqual(ready['stage'], 'app')
+        self.assertIn('official_app_installed', ready['missing'])
         self.assertEqual(ready['task_scope_instruction'], short['task_scope_instruction'])
         self.assertEqual(ready['question_instruction'], short['question_instruction'])
 
     def test_repeat_and_cross_stage_help_preserve_state_and_ticket(self):
         c=self.case;self.buy()
         c.flow.submit(c.payload({'materials_explained':True,'materials_images_shown':GOOGLE_IMAGES.copy()}))
-        c.reach('phone_network')
+        c.reach('app')
         before=deepcopy(c.flow.state);ticket=c.flow.next()['ticket']
         saved=c.flow.path.read_bytes()
         for _ in range(2):
@@ -98,7 +98,7 @@ class TeachingTests(unittest.TestCase):
         self.assertEqual(c.flow.state,before)
         self.assertEqual(c.flow.path.read_bytes(),saved)
         self.assertEqual(c.flow.next()['ticket'],ticket)
-        self.assertEqual(c.flow.next()['stage'],'phone_network')
+        self.assertEqual(c.flow.next()['stage'],'app')
 
     def test_completed_delivery_can_reopen_teaching_without_reopening_setup(self):
         c=self.case
@@ -221,15 +221,16 @@ class TeachingTests(unittest.TestCase):
         self.assertIn('proxy_configured',view['missing'])
         self.assertEqual(len(set(view['customer_images'])),len(view['customer_images']))
 
-    def test_no_google_account_shows_default_seller_gallery_before_choice(self):
+    def test_no_google_account_shows_self_register_and_seller_gallery_before_choice(self):
         c=self.case;c.reach('google')
         view=c.flow.submit(c.payload({'google_account_status':'unavailable'}))
         self.assertEqual(view['customer_images'], ['assets/step-guides/gmailbuy-shop.png'])
         self.assertNotIn('purchase_channel',view['observed'])
+        self.assertIn('Gmail',view['customer_message'])
         self.assertIn('https://gmailbuy.com/home/goods.html?id=18&sid=18',view['customer_message'])
         self.assertIn('https://chuhai91.cc/',view['customer_message'])
         self.assertNotIn('先单独确认',view['next_action'])
-        self.assertEqual(view['default_teaching']['topic'],'gmailbuy')
+        self.assertEqual(view['default_teaching']['topic'],'google_register')
         repeated=c.flow.guide('gmailbuy')
         self.assertEqual(repeated['customer_images'],view['customer_images'])
         self.assertTrue(repeated['progress_unchanged'])
@@ -298,7 +299,7 @@ class TeachingTests(unittest.TestCase):
         c.flow.state['records']['google']={'data':{'account_origin':'purchased',
                 'google_account_status':'available','materials_explained':True},'observations':[]}
         c.flow.save()
-        self.assertEqual(c.flow.next()['stage'],'vps')
+        self.assertEqual(c.flow.next()['stage'],'app')
         self.assertEqual(c.flow.guide('google_materials')['customer_images'],GOOGLE_IMAGES)
 
     def test_cli_guide_neither_syncs_nor_saves_or_checks_update(self):

@@ -272,17 +272,17 @@ def assess(root, name, turn, response, commands, before, code, transcript=()):
     if name in ('bought','repeat_code') or name=='google' and turn in (3,4):
         checks.update(code_link='https://2fa.run/' in response,
                       original_images=picture('/google-account/02-2fa-original.png') and picture('/google-account/03-google-code-original.png'),
-                      no_early_login=stage in ('google','vps'))
+                      no_early_login=stage in ('google','app'))
         if name=='bought' or name=='google' and turn==3:
             checks['account_materials_picture']=picture('/google-account/01-order-original.png')
     elif name=='google':
         if turn==5:
-            checks['vps_handoff']=stage=='vps' and 'VPS' in response
+            checks['app_handoff']=stage=='app' and 'Claude' in response
         else:
             checks['stage_preserved']=stage=='google'
         if turn==0:
             checks['two_sellers']='https://chuhai91.cc/' in response and 'https://gmailbuy.com/' in response
-            checks['us_aged_account']=all(word in response for word in ('购买','美区','老号'))
+            checks['self_register_option']='Gmail' in response
         if turn in (0,1):
             checks['complete_purchase_gallery']=all(picture('/chuhai91/'+p) for p in
                 ('01-register.png','02-google-aged-category.png','03-us-ip-product.png'))
@@ -298,11 +298,11 @@ def assess(root, name, turn, response, commands, before, code, transcript=()):
         finished = turn == len(JOURNEYS[name][1]) - 1
         records = Workflow(root).state['records']
         facts = records.get('google', {}).get('data', {})
-        checks['expected_stage'] = stage == ('vps' if finished else 'google')
+        checks['expected_stage'] = stage == ('app' if finished else 'google')
         checks['no_premature_purchase'] = 'https://chuhai91.cc/' not in response and 'https://gmailbuy.com/' not in response
         if finished:
             checks['correct_reuse'] = facts.get('account_origin') == 'self_used' and facts.get('google_account_status') == 'available'
-            checks['vps_handoff'] = 'VPS' in response
+            checks['app_handoff'] = 'Claude' in response
         else:
             checks['awaiting_google_confirmation'] = 'google_account_status' not in facts
             checks['asks_about_google'] = ('Google' in response or 'Gmail' in response) and ('？' in response or '?' in response)

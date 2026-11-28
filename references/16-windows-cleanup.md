@@ -33,7 +33,7 @@ py -3 scripts/workflow.py run --action cleanup_apply --input .local/workflow/cle
 
 检查失败时按具体报错处理；部分完成的操作保存在批次 `manifest.json`，供续查或恢复。并发调用由执行锁阻止。
 
-完成后按[清理后接回主流程](04-recovery.md#清理后接回主流程)提交实际结果并继续当前任务：首次交付接回设备与阅读版说明、Google 账号、VPS，电脑验收后继续手机网络、登录和订阅。
+完成后按[清理后接回主流程](04-recovery.md#清理后接回主流程)提交实际结果并继续当前任务：首次交付接回设备与阅读版说明、VPS，电脑验收后继续手机网络、Apple 准备、Google 账号、登录和订阅。
 
 ## 恢复
 

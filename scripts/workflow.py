@@ -303,11 +303,11 @@ class Workflow:
         if view['stage'] == 'google':
             status = data.get('google_account_status')
             if status == 'unavailable' and source['kind'] != 'user':
-                raise WorkflowError('购买分支须由客户明确确认没有可用的 Google／Gmail 账号，source.kind=user')
-            # A missing account becoming available follows the purchase route;
-            # an explicitly recovered personal account still takes the reuse route.
+                raise WorkflowError('注册或购买分支须由客户明确确认没有可用的 Google／Gmail 账号，source.kind=user')
+            # A chosen seller becoming available follows the purchase route;
+            # otherwise an unspecified origin is clarified (self_used / newly_registered / purchased).
             if status == 'available' and 'account_origin' not in data:
-                if existing.get('google_account_status') == 'unavailable' or existing.get('purchase_channel'):
+                if existing.get('purchase_channel'):
                     merged['account_origin'] = 'purchased'
             if status == 'available' and not merged.get('account_origin'):
                 merged['account_origin'] = 'unknown'
@@ -316,7 +316,7 @@ class Workflow:
             if status == 'unavailable':
                 merged.pop('materials_explained', None)
                 merged.pop('materials_images_shown', None)
-            if merged.get('account_origin') == 'self_used':
+            if merged.get('account_origin') in ('self_used', 'newly_registered'):
                 merged.pop('purchase_channel', None)
                 merged.pop('materials_explained', None)
                 merged.pop('materials_images_shown', None)

@@ -179,7 +179,7 @@ class GiftRouteTests(unittest.TestCase):
         self.assertEqual(result['default_teaching']['topic'], 'gift_redeem')
         self.assertIn('assets/images/apple/15.jpg', ' '.join(result['customer_images']))
         result = self.flow.submit(self.payload({'payment_ready':True}))
-        self.assertEqual(result['stage'], 'app')
+        self.assertEqual(result['stage'], 'google')
 
     def test_waiting_and_explicit_other_channel_keep_their_path(self):
         self.account_type = 'new'; self.first_used_at = self.now

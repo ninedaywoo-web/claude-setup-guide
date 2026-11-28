@@ -1,11 +1,11 @@
 {
-  "version": "1.0.70",
-  "published_at": "2026-11-27",
+  "version": "1.0.71",
+  "published_at": "2026-11-28",
   "repository": "ninedaywoo-web/claude-setup-guide",
   "branch": "main",
   "summary": [
-    "全流程断线测试瘦身：仅在电脑网络配置阶段执行 1 次断线测试，取消 AdsPower 浏览器与手机端的强制断线测试",
-    "AdsPower 明确写死免费版即可、直接点新建环境手动填写并在保存前一次配齐真实硬件指纹；iPhone 端锁定小火箭（Shadowrocket）并在手机开场主动说明三点用途与时区统一",
-    "全仓入口与参考教程深度瘦身，全面清理防御性／叠加性否定措辞并统一改为正向精准指令，README 顶部新增常规稳定模型选择与接续进度提示"
+    "Google 账号准备阶段后移至美区 Apple ID（payment_preparation）之后、下载官方 Claude App（app）之前，配好纯净手机网络与美区商店后再处理账号",
+    "缺号时并列提供手机美区 Gmail 官方 App 免费自注册（推荐，附 4 步明确引导）与买现成号方案（明确说明买号相对省时但外购谷歌账号风控可能较多，保留 GmailBuy 与出海91 兜底）",
+    "明确美区 Apple ID 约两天养号期间暂不付款，但可正常下载免费软件（如 Gmail 等）"
   ]
 }

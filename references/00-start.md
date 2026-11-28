@@ -6,10 +6,10 @@
 
 1. **开场核对**：先问设备是否登录过被 Claude 封禁的账号，有的话按[旧登录残留清理](04-recovery.md#有封禁经历时先处理旧登录残留)处理。
 2. **设备与阅读版**：优先推荐 **Mac＋iPhone**，其次 **Windows＋iPhone**（[设备搭配说明](13-reader-guide.md#确认设备后当场说明搭配与需要亲自操作的部分)），并按需另存 PDF 阅读版。
-3. **Google 账号准备**：已有可用 Gmail 直接复用；缺号默认推荐 **[GmailBuy](https://gmailbuy.com/)**「[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)」并提供备选 **[出海91](https://chuhai91.cc/)**（详见[Google 账号准备](08-google-account.md)）。
-4. **VPS 与电脑网络**：选购并部署 VPS（默认 Debian 12），Mac 用 Karing、Windows 用 v2rayN，保留旧 VPN 测通新节点后切换为「系统代理关闭 + TUN + 全局」，在电脑网络阶段完成 1 次断线测试。
-5. **AdsPower（免费版）**：免费版直接手动新建环境，配本机 HTTP 入口与真实硬件指纹，检查实际出口、IPv6／DNS／WebRTC 与三站评分。
-6. **iPhone 小火箭、时区与订阅**：iPhone／iPad 统一使用 **Shadowrocket（小火箭）**「全局路由 → 代理」→ 统一电脑／手机／AdsPower 时区并设置定位 → 手机独立验收实际出口、三站评分与 IPv6／DNS → 核对美区 Apple ID 与新号约两天等待 → 支付宝快捷买礼品卡充值 → 保持节点开启下载官方 Claude App、Google 登录并订阅 Pro → 确认订单与权益结束交付。（安卓走[官网 Google Pay 分支](11-android-web-pay.md)。）
+3. **VPS 与电脑网络**：选购并部署 VPS（默认 Debian 12），Mac 用 Karing、Windows 用 v2rayN，保留旧 VPN 测通新节点后切换为「系统代理关闭 + TUN + 全局」，在电脑网络阶段完成 1 次断线测试。
+4. **AdsPower（免费版）**：免费版直接手动新建环境，配本机 HTTP 入口与真实硬件指纹，检查实际出口、IPv6／DNS／WebRTC 与三站评分。
+5. **iPhone 小火箭、时区与 Apple 准备**：iPhone／iPad 统一使用 **Shadowrocket（小火箭）**「全局路由 → 代理」→ 统一电脑／手机／AdsPower 时区并设置定位 → 手机独立验收实际出口、三站评分与 IPv6／DNS → 核对美区 Apple ID 与新号约两天养号（期间可正常下载免费软件，暂不付款）→ 支付宝快捷买礼品卡充值。（安卓走[官网 Google Pay 分支](11-android-web-pay.md)。）
+6. **Google 账号准备与手机订阅**：已有可用 Gmail 直接复用；缺号首选在已配好的手机网络下通过美区 **Gmail App** 免费新建注册，同时提供买号方案（首选 **[GmailBuy](https://gmailbuy.com/)**「[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)」、备选 **[出海91](https://chuhai91.cc/)**，详见[Google 账号准备](08-google-account.md)）→ 保持节点开启下载官方 Claude App、Google 登录并订阅 Pro → 确认订单与权益结束交付。
 
 ## 常用入口与参考标准
 

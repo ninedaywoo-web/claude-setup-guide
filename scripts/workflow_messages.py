@@ -5,15 +5,29 @@ PDF_GUIDANCE = """**项目已经下载好了**，接下来 Codex 会按项目流
 
 **建议把 PDF 单独保存一份。需要我帮您放到“下载”文件夹吗？**文件已在项目里，无需重新下载。"""
 GOOGLE_QUESTION = '您有一个现在能正常登录的 Google／Gmail 账号吗？'
-GOOGLE_PURCHASE = """您目前没有可用的 Google 账号，**默认推荐购买 GmailBuy 的全新美国谷歌账号**，两个网站都可以选：
+GOOGLE_SELF_REGISTER_IOS = """**方案一（推荐）：在手机上用美区 Gmail App 自己免费注册**
+现在手机独享网络和美区 Apple ID 都已经配好了，在手机端直接注册通常不需要多余验证，零成本、账号完全归您本人掌控，风控风险相对更低。操作步骤：
+1. 确认手机小火箭保持连接且处于「全局代理」状态；
+2. 打开已登录美区 Apple ID 的 App Store，搜索并下载 **Gmail**（谷歌邮箱官方 App，认准开发者 Google）；
+3. 打开 Gmail App，点击「登录」→「Google」→「创建账号（个人用途）」；
+4. 按页面填写信息新建注册账号，注册完成后请妥善保存自己的邮箱和密码。
+（如果现场万一弹出手机号或二维码验证过不去，随时改走下面方案二直接买现成号即可。）"""
+GOOGLE_SELF_REGISTER_ANDROID = """**方案一（推荐）：在手机上用 Gmail App 自己免费注册**
+现在手机独享网络已经配好并验收通过，在手机端直接注册通常不需要多余验证，零成本、账号完全归您本人掌控，风控风险相对更低。操作步骤：
+1. 确认手机代理保持全局连接；
+2. 打开手机上的 **Gmail App**（或进入系统设置 → 账户 → 添加 Google 账号）；
+3. 点击「登录」→「创建账号（个人用途）」，按页面填写信息新建注册并妥善保存邮箱和密码。
+（如果现场万一弹出手机号或二维码验证过不去，随时改走下面方案二直接买现成号即可。）"""
+GOOGLE_PURCHASE = """**方案二（相对省时）：直接购买现成 Google 账号**
+买现成谷歌账号相对省时间，但**外购谷歌账号的风控情况可能比较多**，商家库存与后续验证也存在不确定性，下单前以您现场打开页面的实际价格、库存和售后说明为准。如您选择直接购买，两个网站都可以选：
 
 - 首选 [GmailBuy](https://gmailbuy.com/)：推荐 **[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)**。
 - 备选 [出海91](https://chuhai91.cc/)：也有谷歌精品老号等套餐可选（选这家时我会立刻给您完整三步图）。
 
-**选购提示：**谷歌账号网站的库存有时候会变动，谷歌账号的风控情况也会不确定，下单前以您现场打开页面的实际价格、库存和售后说明为准。买到的 Google 账号用于后续登录 Claude；**买完先保存资料，把宝贵的“第一次登录”留给后面全部网络配置验收完后的手机 Claude App**（因为谷歌风控不确定，新号第一次登录往往最顺畅、最容易直接登进去）。"""
-GOOGLE_MATERIALS_GUIDANCE = """**买完 Google 账号后，先把这两件事看懂（资料先保存好，当前继续下一步准备 VPS）：**
-- **首登时机与原因：**先保存商家给的 Google 邮箱、登录密码、恢复邮箱及 2FA 密钥（如有），把新号的“第一次登录”留给后面 VPS、电脑网络、AdsPower 和手机网络全部配置验收完成后的**手机 Claude App**——因为谷歌账号的风控情况不确定，新号第一次登录往往最顺畅、最容易一次登进去。
-- **什么是 2FA 验证码及怎么用：**2FA 验证码就是“两步验证动态数字密码”（每 30 秒刷新一组 6 位数字），订单里标注的「2FA 密钥」是生成它的种子。后续在手机 Claude 登录 Google 时，如果弹出身份验证器验证码，推荐使用我们的快捷取码入口 **[2FA 取码工具：https://2fa.run/](https://2fa.run/)** 照下面三张原图算出当前 6 位数字填回即可；如果您更偏好手机本机身份验证器导入密钥，后面有条件时再配也可以。"""
+买到的 Google 账号用于后续登录 Claude；**买完先保存资料，等下一步下载官方 Claude App 后，把宝贵的“第一次登录”直接留给手机 Claude App**（因为谷歌风控不确定，新号第一次登录往往最顺畅、最容易直接登进去）。"""
+GOOGLE_MATERIALS_GUIDANCE = """**买完 Google 账号后，先把这两件事看懂（资料先保存好，接下来直接进入下一步下载官方 Claude App 并登录）：**
+- **首登时机与原因：**先保存商家给的 Google 邮箱、登录密码、恢复邮箱及 2FA 密钥（如有），不要先去普通网页登录邮箱，把新号的“第一次登录”直接留给下一步的**手机官方 Claude App**——因为谷歌账号的风控情况不确定，新号第一次登录往往最顺畅、最容易一次登进去。
+- **什么是 2FA 验证码及怎么用：**2FA 验证码就是“两步验证动态数字密码”（每 30 秒刷新一组 6 位数字），订单里标注的「2FA 密钥」是生成它的种子。下一步在手机 Claude 登录 Google 时，如果弹出身份验证器验证码，推荐使用我们的快捷取码入口 **[2FA 取码工具：https://2fa.run/](https://2fa.run/)** 照下面三张原图算出当前 6 位数字填回即可；如果您更偏好手机本机身份验证器导入密钥，后面有条件时再配也可以。"""
 GOOGLE_LOGIN_GUIDANCE = '手机网络已经验收完成，接下来在手机上使用准备好的 Google 账号登录 Claude。按当前页面输入账号和密码；Google 要求身份验证器验证码时，再按下面的取码步骤操作。'
 GOOGLE_VERIFICATION_GUIDANCE = '取码入口：[2FA 取码工具：https://2fa.run/](https://2fa.run/)。使用商家提供的 2FA 密钥时，在已配置好的 AdsPower 中打开网站，将密钥填入上方“JS实现”区域，点击“点击获取验证码”，再把当前验证码填回手机 Google 页面。使用自己的 Google 账号时，也可以从自己已绑定的身份验证器取得验证码；其他验证方式按当前页面完成。'
 from workflow_teaching import CHUHAI_PURCHASE_IMAGES, GOOGLE_IMAGES, attach as attach_teaching
@@ -32,7 +46,7 @@ QUESTION_INSTRUCTION = {
     '记录当前结果': '提交 source.reference 时保留客户有关完成项的原话。客户表示不记得、不确定或未核实时，相关完成项保持未确认，追问缺的事实后再提交。',
     '继续当前流程': '答疑与进度分别处理。当前阶段的真实完成结果照常记录；提问不改变既定阶段顺序。',
 }
-GOOGLE_TIMING = '现在先准备账号资料，等手机网络配置完成后，再使用 Google 账号登录 Claude。'
+GOOGLE_TIMING = '现在手机网络与美区 Apple 准备已就绪，Google 账号确认或新建完成后，下一步直接下载官方 Claude App 并用它登录。'
 ANDROID_GUIDANCE = """**安卓的适配程度较低，需要您更多地配合手机操作。**本项目的安卓付款备选是外区 Google Pay。先检查支付资料的国家／地区和可用付款方式；地区不合适时再按 Google 的实际页面处理地区设置。外区 Google 邮箱本身不等于已经具备付款条件。我们先确认这条路线，再配置网络；最终付款页实际显示 Google Pay 时继续。"""
 ANDROID_PAYMENT = """安卓 Google Pay 路线的实际交付案例较少。作者收到过账号停用后无法通过此渠道退款的反馈，退款结果以支付渠道处理为准。请您确认接受这条路线，并核对当前付款页是否提供 Google Pay，再继续付款。"""
 ACCOUNT_GUIDANCE = 'Google 账号用于登录 Claude；Apple 账号用于 App Store 下载、礼品卡充值和订阅付款。后续在电脑上登录 Claude，沿用手机上使用的同一个 Google 账号。'
@@ -66,11 +80,11 @@ APPLE_PURCHASE_GUIDANCE = '需要购买 Apple 账号时，可选 [出海91](http
 APPLE_ACCOUNT_QUESTION = """这套 iPhone 订阅路线使用美区 Apple 账户。您现在有没有可用账户？有的话，是您一直自己使用的账号、新注册的，还是刚购买／刚接手的？卖家称为“老号”的成品号，只要您刚接手，也按新接手账号准备。"""
 APPLE_GUIDANCE = """🔴 **新买或新注册的 Apple ID：强烈建议先养约两天，再充值、购买或订阅！**
 
-**先在您自己的手机 App Store／“媒体与购买项目”成功登录一次，从这次登录完成起正常使用约两天，期间暂不充值或订阅，也先不买礼品卡和付费 App。不要登录 iCloud，也不要替换原有 iCloud 账号。**
+**先在您自己的手机 App Store／“媒体与购买项目”成功登录一次，从这次登录完成起正常使用约两天，期间暂不充值、不买礼品卡，也不购买付费 App 或订阅（正常下载几个免费软件，如 Gmail 等，完全可以，这正是正常养号使用）。不要登录 iCloud，也不要替换原有 iCloud 账号。**
 
 **根据实际交付反馈，刚拿到账号就立即充值、付款，更容易遇到苹果风控／购买限制。受限后可能需要找苹果人工客服申诉，常见还要等待 72 小时才能重试，很耽误时间；实际时长按本次客服答复。**
 
-约两天是根据过往交付经验总结的稳妥做法，正常使用、留出时间即可，无需专门买东西或反复登录退出。默认按建议等待；如果您明确希望现在继续，我会记录您的选择。"""
+约两天是根据过往交付经验总结的稳妥做法，登录放着正常用、暂不付款即可，无需反复登录退出。默认按建议等待；如果您明确希望现在继续，我会记录您的选择。"""
 APPLE_PAYMENT_RECHECK = """🔴 **付款前再确认一次：新注册或新购买的 Apple ID，强烈建议从本人手机 App Store 首次登录成功起等约两天，再充值、购买或订阅。**立即付款可能遇到苹果风控，后续可能需要人工申诉及等待重试。沿用已记录的首次登录时间和您的等待选择。"""
 FINISH_GUIDANCE = """**手机订单和当前账号的 Pro 权益已确认。**手机主要用于登录和订阅，日常在电脑的 Claude 桌面端或 Claude Code／CLI 使用，登录刚才同一个 Google 账号。需要网页登录或授权时，将相关链接放到已配置的 AdsPower 环境完成，再回到桌面端或 CLI。
 
@@ -103,7 +117,7 @@ def customer_output(result, state, now):
         result['next_action'] = ('按 references/04-recovery.md 核对实际使用范围，执行适用的平台清理或浏览器站点清理。仅退出登录（Log out）不等于清理旧账号残留；电脑用过 Claude 桌面版或 Claude Code 时，须先运行 workflow.py run --action cleanup_audit 展示平台清理 Skill 清单并按确认范围处理（提交 outcome=cleaned 须关联本阶段 cleanup_audit 或 cleanup_apply 回执）；仅浏览器或仅手机涉及封禁残留时，处理站点数据或提醒 iPhone 删除重装 App 后提交 cleanup_mode=browser_only 或 phone_only。仅当客户主动提出要申诉解封时才进入申诉。'
                                  '客户要求先讲解、稍后再操作时，保持清理阶段，讲解后等其决定。只有客户明确选择暂缓清理并继续后续流程时，才记录 outcome=deferred。'
                                  '用当前 ticket 提交实际 outcome 和 handled_scope，再按返回的当前阶段继续。'
-                                 '首次交付接回设备搭配与阅读版说明 → Google 账号准备 → VPS；恢复交付复用已有结果，只补当前缺项。'
+                                 '首次交付接回设备搭配与阅读版说明 → VPS；恢复交付复用已有结果，只补当前缺项。'
                                  '客户说“先配置电脑”表示操作顺序，后续仍须完成手机网络、手机登录和订阅。')
     if key == 'google':
         messages.append(ACCOUNT_GUIDANCE if device.get('phone') != 'android' else 'Google 账号用于登录 Claude。手机完成登录和订阅后，电脑的 Claude 桌面端或 CLI 也沿用同一个 Google 账号。')
@@ -112,27 +126,38 @@ def customer_output(result, state, now):
         result['account_materials_message'] = GOOGLE_MATERIALS_GUIDANCE
         result['account_materials_images'] = GOOGLE_ORDER_IMAGES.copy()
         if status == 'available' and data.get('account_origin') == 'unknown':
-            messages.append('这个 Google 账号是您原来自己在用的，还是刚购买拿到资料的？我按您的情况继续带您操作。')
-            result['next_action'] = '结合已有对话确认账号来源，提交 account_origin=self_used 或 purchased；购买账号继续展示资料与取码图解。'
+            messages.append('这个 Google 账号是您原来自己在用的、刚在手机上自己注册的，还是刚购买拿到资料的？我按您的情况继续带您操作。')
+            result['next_action'] = '结合已有对话确认账号来源，提交 account_origin=self_used、newly_registered 或 purchased；自有账号与自注册账号直接进入 app，购买账号继续展示资料与取码图解。'
         elif status == 'available':
             messages.append(GOOGLE_MATERIALS_GUIDANCE)
             result['customer_images'] = GOOGLE_ORDER_IMAGES.copy()
             result['next_action'] = ('在当前回复直接展示 customer_message 中的首登原因说明、2FA 大白话科普与推荐取码入口 https://2fa.run/（手机本机身份验证器导入密钥后面有条件再配），并将 customer_images 三张原图转为当前项目的绝对路径嵌入聊天。'
-                                     '实际嵌入三张原图后提交 materials_explained=true 和 materials_images_shown（本次展示的三张图片路径），按返回任务继续进入 vps；这一步由 Codex 展示完成，无需客户额外确认。')
+                                     '实际嵌入三张原图后提交 materials_explained=true 和 materials_images_shown（本次展示的三张图片路径），按返回任务继续进入 app；这一步由 Codex 展示完成，无需客户额外确认。')
         elif status == 'unavailable':
             if channel == 'chuhai91':
-                messages.append('沿用您选择的 [出海91](https://chuhai91.cc/)，按下面三步图购买美区 Google 账号（谷歌账号网站库存与风控可能不确定，按当前页面价格和库存核对）。先注册或登录出海91 购物网站账号（QQ 邮箱也可以），再接到已完成的位置。')
+                messages.append('沿用您选择的 [出海91](https://chuhai91.cc/)，按下面三步图购买美区 Google 账号（外购谷歌账号的风控情况可能比较多，库存与价格以现场页面为准）。先注册或登录出海91 购物网站账号（QQ 邮箱也可以），再接到已完成的位置。')
                 result['purchase_images'] = CHUHAI_PURCHASE_IMAGES.copy()
                 result['next_action'] = ('本轮沿用出海91，将 customer_message 里的出海91注册、分类和选购三张原图直接嵌入同一条回复，指出现在从哪一步开始。'
                                          '客户索要购买步骤、找不到图或没看懂时，运行 guide --topic chuhai_purchase 重发整组图。'
                                          '注册的是出海91购物网站账号，后续按实际页面核对美区、价格与库存。')
+            elif channel == 'gmailbuy':
+                messages.append('沿用您选择的 [GmailBuy](https://gmailbuy.com/)，默认推荐 **[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)**。买现成号相对省时，但外购谷歌账号的风控情况可能比较多，按您现场打开页面的价格、库存与售后核对即可。')
+                result['next_action'] = ('本轮沿用 GmailBuy，直接展示推荐新号直达链接（https://gmailbuy.com/home/goods.html?id=18&sid=18）与 GmailBuy 选购图；'
+                                         '以客户现场打开的商品页实时价格与库存为准；找不到图时用 guide --topic gmailbuy 重发；若改选出海91，记录 purchase_channel=chuhai91 并展示出海91三张原图。')
             else:
-                messages.append(GOOGLE_PURCHASE if channel is None else
-                                '沿用您选择的 [GmailBuy](https://gmailbuy.com/)，默认推荐 **[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)**。谷歌账号网站的库存与风控有时不确定，按您现场打开页面的价格、库存与售后核对即可。')
-                result['next_action'] = ('本轮直接展示默认推荐的 GmailBuy 新号直达链接（https://gmailbuy.com/home/goods.html?id=18&sid=18）、备选出海91链接与 GmailBuy 选购图。'
-                                         '以客户现场打开的商品页实时价格与库存为准；客户找不到图时用 guide --topic gmailbuy 重发；若客户明确选择出海91，记录 purchase_channel=chuhai91 并展示出海91三张原图。')
+                self_reg = GOOGLE_SELF_REGISTER_ANDROID if device.get('phone') == 'android' else GOOGLE_SELF_REGISTER_IOS
+                messages.extend([
+                    '您目前没有可用的 Google 账号，这边给您两个方案，由您来选：',
+                    self_reg,
+                    GOOGLE_PURCHASE,
+                    '您想先按上面的步骤在手机 Gmail App 里自己免费注册，还是直接买现成号？',
+                ])
+                result['next_action'] = ('本轮向客户同时展示两个方案并询问选择：① 推荐手机下载美区 Gmail App（安卓打开 Gmail App）在已配好的纯净手机网络下点击新建注册账号，明确给出全部 4 步注册引导；'
+                                         '② 明确说明买现成谷歌账号相对省时但风控可能比较多，同时提供首选 GmailBuy（https://gmailbuy.com/home/goods.html?id=18&sid=18）、备选出海91及选购图作为省时／兜底方案。'
+                                         '客户选择自注册并完成时，提交 account_origin=newly_registered 与 google_account_status=available 直接进入 app；'
+                                         '客户选择买号时按渠道记录 purchase_channel=gmailbuy 或 chuhai91（出海91 立即展示三张原图）。')
             result['next_action'] += (' 客户说买好并收到资料时，提交 account_origin=purchased 与 google_account_status=available，直接展示首登原因、2FA 科普、取码链接和三张原图。'
-                                      '若客户后来找回自己的可用账号，明确提交 account_origin=self_used 继续复用。')
+                                      '若客户后来找回自己的可用账号或改为自己注册成功，明确提交 account_origin=self_used 或 newly_registered 继续进入 app。')
             messages.append(GOOGLE_TIMING)
         else:
             messages.extend([GOOGLE_QUESTION, GOOGLE_TIMING])
@@ -140,9 +165,9 @@ def customer_output(result, state, now):
                 '只确认 Google／Gmail 账号能否登录，开场直接用 customer_message 里的原句。'
                 '用户只谈到 Claude 账号、回答另一个问题或仍不确定 Google 能否登录时，保持进度，按原句确认 Google。'
                 '简短的“有／没有”必须明确是在回答 Google／Gmail 的提问。'
-                '确认自己的 Google／Gmail 能登录时提交 account_origin=self_used 与 google_account_status=available，直接接到 VPS；从未使用 Claude 也可复用。'
+                '确认自己的 Google／Gmail 能登录时提交 account_origin=self_used 与 google_account_status=available，直接进入 app；从未使用 Claude 也可复用。'
                 '客户已明确说这个号关联的 Claude 账号被封禁时，只问「您还有另一个能正常登录的 Google／Gmail 账号吗？」'
-                '只有客户明确确认没有可用 Google 账号，才用 source.kind=user、source.reference=客户原话提交 google_account_status=unavailable，随后按返回内容给出购买建议与图解。'
+                '只有客户明确确认没有可用 Google 账号，才用 source.kind=user、source.reference=客户原话提交 google_account_status=unavailable，随后按返回内容给出手机 Gmail App 自注册指引与买号对比方案让客户选择。'
                 + GOOGLE_TIMING)
     if key == 'login':
         messages.extend([GOOGLE_LOGIN_GUIDANCE, GOOGLE_VERIFICATION_GUIDANCE])
@@ -211,7 +236,7 @@ def customer_output(result, state, now):
             messages.append(PDF_GUIDANCE)
             result['next_action'] = '在对话展示 PDF 用途和另存询问后，提交 pdf_explained=true。未回答另存可记 unanswered，继续配置。'
         result['next_action'] += (' 按实际回答补齐 missing 中的电脑、手机及说明字段；“先配置电脑”只确定顺序，继续确认缺少的手机类型。'
-                                  '本阶段完成后按返回任务准备 Google 账号，确认可用后再进入 VPS。')
+                                  '本阶段完成后按返回任务直接进入 VPS 准备。')
         if device.get('phone') == 'android' and device.get('android_route_explained') is not True:
             messages.append(ANDROID_GUIDANCE)
     if key in ('browser', 'login'):

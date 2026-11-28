@@ -23,7 +23,7 @@ Mac 提供 [Mac 端清理 Skill](15-mac-cleanup.md)，Windows 提供 [Windows �
 
 ### 清理后接回主流程
 
-完成后通过当前 `cleanup` 票据提交 `outcome` 与 `handled_scope`（客户明确选择暂不清理时提交 `outcome=deferred`），按控制层依次接回设备搭配与阅读版 → Google 账号 → VPS。
+完成后通过当前 `cleanup` 票据提交 `outcome` 与 `handled_scope`（客户明确选择暂不清理时提交 `outcome=deferred`），按控制层依次接回设备搭配与阅读版 → VPS。
 
 ## 先核对付款渠道
 

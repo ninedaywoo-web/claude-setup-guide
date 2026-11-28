@@ -39,6 +39,8 @@ CARDS = {
     'server_ssh': card('SSH 连接参考', 'vps server', '01-network.md', pics('images/network', '09.jpg'), '按当前电脑平台选择终端操作，示例图用于解释 SSH 连接，实际命令从本次服务器资料生成。'),
     'network_basics': card('VPS、节点与两台设备怎样连接', 'vps', '01-network.md', pics('images/network', '03.jpg'),
                           '先用架构图说明电脑和手机连接同一台 VPS，再确认已有服务器还是需要购买。'),
+    'google_register': card('手机 Gmail App 自注册 Google 账号', 'google', '08-google-account.md',
+                           instruction='在已配好纯净手机网络（小火箭保持「全局代理」连接）的前提下，打开已登录美区 Apple ID 的 App Store 下载 Gmail 官方 App（安卓打开 Gmail App），点击「登录」→「Google」→「创建账号（个人用途）」，按页面填写信息新建注册并妥善保存邮箱和密码；如现场弹验证过不去，随时切回 GmailBuy 或出海91 购买。'),
     'chuhai_purchase': card('出海91购买美区 Google 老号：完整图解', 'google', '08-google-account.md',
                             CHUHAI_PURCHASE_IMAGES.values(),
                             '\n'.join(f'{i}. {instruction}' for i, (_, _, instruction) in enumerate(CHUHAI_STEPS.values(), 1)),
@@ -47,8 +49,8 @@ CARDS = {
        for step, (title, _, instruction) in CHUHAI_STEPS.items()},
     'gmailbuy': card('GmailBuy 选购与查单', 'google', '08-google-account.md', pics('step-guides', 'gmailbuy-shop.png'),
                     '打开 [GmailBuy 商品列表](https://gmailbuy.com/)，在首页「谷歌邮箱批发」列表中默认推荐 **[【新号】全新美国谷歌账号(首登不弹二维码验证，推荐，不支持GV)](https://gmailbuy.com/home/goods.html?id=18&sid=18)**。'
-                    '谷歌账号网站的库存和风控情况有时不确定，点对应行「购买」打开详情，以当前页面的价格、库存及售后为准。详情页的「查询密码」用于查订单，请自行设置并保存；数量按实际需求填写，付款由本人确认。'
-                    '完成后保存订单资料，把第一次登录留给后面网络配完后的手机 Claude App，并对照账号字段和 2FA 图解备用。', seller='gmailbuy'),
+                    '买现成号相对省时，但外购谷歌账号的风控情况可能比较多，库存与价格也会变动，点对应行「购买」打开详情，以当前页面的价格、库存及售后为准。详情页的「查询密码」用于查订单，请自行设置并保存；数量按实际需求填写，付款由本人确认。'
+                    '完成后保存订单资料，把第一次登录留给下一步的手机官方 Claude App，并对照账号字段和 2FA 图解备用。', seller='gmailbuy'),
     'google_materials': card('看懂账号资料和两步验证码', 'google login', '08-google-account.md', GOOGLE_IMAGES,
                             '按三张原图依次解释邮箱与密码、商家标注的 2FA 密钥、生成当前验证码及回填位置。取码链接：https://2fa.run/ 。现在可先看懂，实际登录按主流程进行。'),
     'google_2fa': card('2FA 密钥取码和回填', 'google login', '08-google-account.md', GOOGLE_IMAGES[1:],
@@ -204,7 +206,8 @@ def attach(result, state):
         elif stage == 'google' and data.get('account_origin') == 'purchased' and data.get('google_account_status') == 'available':
             default = 'google_materials'
         elif stage == 'google' and data.get('google_account_status') == 'unavailable':
-            default = 'chuhai_purchase' if data.get('purchase_channel') == 'chuhai91' else 'gmailbuy'
+            default = ('chuhai_purchase' if data.get('purchase_channel') == 'chuhai91' else
+                       'gmailbuy' if data.get('purchase_channel') == 'gmailbuy' else 'google_register')
         elif stage == 'vps':
             default = next((topic for topic in gallery_topics if topic in ('vps_bandwagon', 'vps_dmit')), 'network_basics')
         elif stage == 'browser':

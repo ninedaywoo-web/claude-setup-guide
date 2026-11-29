@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.0.72 · 2026-11-29
+
+- **补齐 AdsPower 指纹浏览器大白话说明与授权配合动作**：在 `scripts/workflow_messages.py`（`BROWSER_GUIDANCE`、`FINISH_GUIDANCE`）、`references/02-browser-iphone.md` 与 `references/05-ai-walkthrough.md` 正向精准补齐两处指引：① 用“专门留给 Claude 用的干净独立浏览器”解释为何与日常 Chrome／Safari 隔离；② 明确桌面版或 Claude Code 自动弹开系统默认浏览器要求授权时，跳过默认浏览器、直接复制地址栏完整链接到已打开的 AdsPower 环境窗口完成授权后回原软件继续使用。
+
 ## 1.0.71 · 2026-11-28
 
 - **Google 账号准备后移至 Apple ID 之后**：调整统一控制层阶段顺序，将 `google` 阶段从 `devices` 之后移至 `payment_preparation`（美区 Apple ID 与支付准备）之后、`app`（下载官方 Claude App）之前，避免在未配好纯净网络的早期阶段被迫购号或误提前首登。

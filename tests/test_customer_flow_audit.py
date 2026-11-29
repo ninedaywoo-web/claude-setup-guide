@@ -340,6 +340,8 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                         self.assertIn('先给明确建议', view['communication_instruction'])
                         if stage == 'browser':
                             self.assertIn('电脑浏览器中所有需要登录 Claude 账号的场景', view['customer_message'])
+                            self.assertIn('干净独立浏览器', view['customer_message'])
+                            self.assertIn('复制地址栏里的完整链接', view['customer_message'])
                             self.assertIn('有人担心，Claude 桌面版可能', view['customer_message'])
                             self.assertIn('一直在用 Claude 桌面版，目前使用正常', view['customer_message'])
                             self.assertIn('下载安装到电脑上的 Claude 软件', view['customer_message'])
@@ -356,6 +358,7 @@ class CustomerFlowAudit(fixtures.WorkflowTests):
                     case.advance()
                     message = case.flow.next()['customer_message']
                     self.assertIn('Claude 桌面端或 Claude Code／CLI', message)
+                    self.assertIn('复制地址栏的完整链接', message)
                     self.assertIn('授权', message)
                     self.assertNotIn('日常请回电脑的 AdsPower', message)
                 finally:
